@@ -2,7 +2,7 @@
 
 本目录已经按 GitHub 仓库的结构整理好（README、LICENSE、.gitignore、源码、数据、结果、文档）。
 
-> 当前状态：Git 已安装；本目录已经完成 `git init`、分支重命名为 `main` 和首次本地提交（commit `172ba1b`，78 个文件）。**远程 GitHub 仓库尚未创建/关联**，因为还没有你的 GitHub 仓库地址；完成第 3、4 步即可推送。
+> 当前状态：已完成 `git init`、首次本地提交（commit `172ba1b`），并已成功推送到 GitHub：**https://github.com/s17385857201/demand-forecast-tcn**（`main` 分支）。本地 `origin` 已设置，`main` 已跟踪 `origin/main`。后续修改后执行 `git add .`、`git commit`、`git push` 即可同步。
 
 ## 1. 安装 Git
 
@@ -28,27 +28,30 @@ git commit -m "更新说明"
 
 `.gitignore` 已排除 `.venv-libs/`（本机依赖联接）、`.tmp/`、`.wheels/`、`__pycache__/`、`outputs/logs/*.log` 等本机文件；数据、结果、图表和四件套文档会正常提交。
 
-## 3. 在 GitHub 新建仓库
+## 3. 远程仓库信息（已完成）
 
-1. 登录 GitHub，点击右上角 `+ → New repository`；
-2. 仓库名建议：`demand-forecast-tcn`；
-3. 不要勾选 “Add a README file”（本地已有 README）；
-4. 创建后复制仓库地址，例如：
-   `https://github.com/<你的用户名>/demand-forecast-tcn.git`
+- 仓库：https://github.com/s17385857201/demand-forecast-tcn
+- 分支：`main`
+- `origin`：`https://github.com/s17385857201/demand-forecast-tcn.git`
+- 首次成功推送：2026-12-28（`main -> main`，已设置 upstream）
+- 后续更新：在项目目录执行 `git push` 即可。
 
-## 4. 关联远程仓库并推送
-
-```bash
-git remote add origin https://github.com/<你的用户名>/demand-forecast-tcn.git
-git push -u origin main
-```
-
-如果使用 SSH：
+如果要在另一台电脑重新克隆：
 
 ```bash
-git remote add origin git@github.com:<你的用户名>/demand-forecast-tcn.git
-git push -u origin main
+git clone https://github.com/s17385857201/demand-forecast-tcn.git
+cd demand-forecast-tcn
 ```
+
+## 4. 本次推送记录
+
+```text
+To https://github.com/s17385857201/demand-forecast-tcn.git
+ * [new branch]      main -> main
+branch 'main' set up to track 'origin/main'.
+```
+
+说明：首次推送时 Git Credential Manager 通过 GitHub 浏览器 OAuth 完成登录；没有在仓库中保存密码或令牌。
 
 ## 5. 常见问题
 
