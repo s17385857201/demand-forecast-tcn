@@ -1,0 +1,32 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+.venv-libs/
+venv/
+env/
+
+# Local installation / build scratch
+.tmp/
+.wheels/
+.pip-cache/
+pip_tmp/
+
+# IDE
+.idea/
+.vscode/
+*.iml
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs and temporary files
+outputs/logs/*.log
+*.tmp
+
+# Generated document intermediates
+docs/formulas/
+docs/*_预览.pdf
+docs/__pycache__/

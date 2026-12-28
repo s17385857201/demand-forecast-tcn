@@ -1,0 +1,591 @@
+{
+  "title": "基于TCN的短期用电需求预测与多方法比较——以UCI Appliances数据为例",
+  "dataset": {
+    "n_rows": 19735,
+    "n_columns": 29,
+    "n_features_raw": 28,
+    "start": "2016-01-11 17:00:00",
+    "end": "2016-05-27 18:00:00",
+    "span_days": 137.04,
+    "missing_values": 0,
+    "duplicate_timestamps": 0,
+    "step_minutes_mode": 10.0,
+    "step_counts": {
+      "10.0": 19734
+    },
+    "target_mean": 97.695,
+    "target_std": 102.525,
+    "target_min": 10.0,
+    "target_max": 1080.0,
+    "target_median": 60.0,
+    "target_zero_count": 0,
+    "columns": [
+      "date",
+      "Appliances",
+      "lights",
+      "T1",
+      "RH_1",
+      "T2",
+      "RH_2",
+      "T3",
+      "RH_3",
+      "T4",
+      "RH_4",
+      "T5",
+      "RH_5",
+      "T6",
+      "RH_6",
+      "T7",
+      "RH_7",
+      "T8",
+      "RH_8",
+      "T9",
+      "RH_9",
+      "T_out",
+      "Press_mm_hg",
+      "RH_out",
+      "Windspeed",
+      "Visibility",
+      "Tdewpoint",
+      "rv1",
+      "rv2"
+    ]
+  },
+  "feature_metadata": {
+    "n_features": 76,
+    "features": [
+      "hour",
+      "minute",
+      "dayofweek",
+      "month",
+      "day",
+      "is_weekend",
+      "slot",
+      "slot_sin",
+      "slot_cos",
+      "dow_sin",
+      "dow_cos",
+      "month_sin",
+      "month_cos",
+      "lag_1",
+      "lag_2",
+      "lag_3",
+      "lag_6",
+      "lag_12",
+      "lag_24",
+      "lag_36",
+      "lag_72",
+      "lag_144",
+      "lag_288",
+      "roll_6_mean",
+      "roll_6_std",
+      "roll_6_min",
+      "roll_6_max",
+      "roll_18_mean",
+      "roll_18_std",
+      "roll_18_min",
+      "roll_18_max",
+      "roll_36_mean",
+      "roll_36_std",
+      "roll_36_min",
+      "roll_36_max",
+      "roll_72_mean",
+      "roll_72_std",
+      "roll_72_min",
+      "roll_72_max",
+      "roll_144_mean",
+      "roll_144_std",
+      "roll_144_min",
+      "roll_144_max",
+      "roll_288_mean",
+      "roll_288_std",
+      "roll_288_min",
+      "roll_288_max",
+      "diff_1",
+      "diff_6",
+      "diff_144",
+      "diff_288",
+      "lights",
+      "T1",
+      "T2",
+      "T3",
+      "T4",
+      "T5",
+      "T6",
+      "T7",
+      "T8",
+      "T9",
+      "RH_1",
+      "RH_2",
+      "RH_3",
+      "RH_4",
+      "RH_5",
+      "RH_6",
+      "RH_7",
+      "RH_8",
+      "RH_9",
+      "T_out",
+      "Press_mm_hg",
+      "RH_out",
+      "Windspeed",
+      "Visibility",
+      "Tdewpoint"
+    ],
+    "split": {
+      "n_train": 13612,
+      "n_val": 2917,
+      "n_test": 2917,
+      "train_ratio": 0.7,
+      "val_ratio": 0.15,
+      "test_ratio": 0.15
+    },
+    "train_start": "2016-01-13 17:00:00",
+    "train_end": "2016-04-17 05:30:00",
+    "val_start": "2016-04-17 05:40:00",
+    "val_end": "2016-05-07 11:40:00",
+    "test_start": "2016-05-07 11:50:00",
+    "test_end": "2016-05-27 17:50:00"
+  },
+  "tcn_config": {
+    "lookback": 72,
+    "hidden_channels": 48,
+    "kernel_size": 3,
+    "dilations": [
+      1,
+      2,
+      4,
+      8,
+      16,
+      32
+    ],
+    "dropout": 0.1,
+    "learning_rate": 0.001,
+    "weight_decay": 0.0001,
+    "batch_size": 128,
+    "epochs": 100,
+    "patience": 15,
+    "scheduler_patience": 5,
+    "num_threads": 4,
+    "seeds": [
+      42,
+      2024,
+      7
+    ]
+  },
+  "bpmlp_config": {
+    "hidden_layers": [
+      256,
+      128,
+      64
+    ],
+    "learning_rate": 0.001,
+    "l2": 0.0001,
+    "dropout": 0.2,
+    "batch_size": 128,
+    "epochs": 150,
+    "patience": 20,
+    "lr_decay": 0.5,
+    "decay_every": 60,
+    "seeds": [
+      42,
+      2024,
+      7
+    ]
+  },
+  "tcn_n_parameters": 87265,
+  "tcn_receptive_field": 253,
+  "bpmlp_n_parameters": 60929,
+  "ma_window": 3,
+  "hw_params": {
+    "alpha": 0.5088279534943431,
+    "beta": 0.001,
+    "gamma": 0.19595044334419282,
+    "sse": 96449455.74216813,
+    "optimized": true
+  },
+  "arima_order": [
+    2,
+    0,
+    2
+  ],
+  "rf_params": {
+    "n_estimators": 100,
+    "max_depth": 20,
+    "min_samples_leaf": 2,
+    "max_features": 0.8
+  },
+  "timings_seconds": {
+    "HoltWinters": 0.55,
+    "ARIMA": 7.06,
+    "LinearRegression": 0.03,
+    "RandomForest": 23.13,
+    "XGBoost": 1.28,
+    "TCN": 328.36,
+    "BPMLP": 31.55
+  },
+  "run_seconds": 883.58,
+  "metrics_val": {
+    "MovingAverage": {
+      "n": 2917,
+      "rmse": 75.73904844036755,
+      "mae": 32.58827562564279,
+      "mape": 28.600398007484124,
+      "smape": 24.664117882144502,
+      "r2": 0.3045311491605367,
+      "bias": -0.08684721746086131
+    },
+    "SeasonalNaive": {
+      "n": 2917,
+      "rmse": 114.82932140576315,
+      "mae": 53.620157696263284,
+      "mape": 55.11284732315155,
+      "smape": 39.64433879792217,
+      "r2": -0.5986139224250204,
+      "bias": 1.7655125128556737
+    },
+    "RandomWalk": {
+      "n": 2917,
+      "rmse": 66.23086330426406,
+      "mae": 26.393555022283167,
+      "mape": 22.98954967893449,
+      "smape": 20.97660777090484,
+      "r2": 0.468187150620745,
+      "bias": -0.017140898183064794
+    },
+    "HoltWinters": {
+      "n": 2917,
+      "rmse": 73.34679999174496,
+      "mae": 38.3540524372822,
+      "mape": 40.31446718081834,
+      "smape": 37.27944471192829,
+      "r2": 0.34777065252019757,
+      "bias": -0.017461504323849474
+    },
+    "ARIMA": {
+      "n": 2917,
+      "rmse": 59.87660297235526,
+      "mae": 26.42915571092362,
+      "mape": 26.24372073449168,
+      "smape": 23.195963995479648,
+      "r2": 0.5653373727813503,
+      "bias": 0.7298285676613688
+    },
+    "LinearRegression": {
+      "n": 2917,
+      "rmse": 59.84345688490167,
+      "mae": 29.482504771745496,
+      "mape": 32.218559387340825,
+      "smape": 27.0331470343181,
+      "r2": 0.5658184748136408,
+      "bias": 5.835116258977591
+    },
+    "RandomForest": {
+      "n": 2917,
+      "rmse": 62.18934352623905,
+      "mae": 33.02101774808418,
+      "mape": 34.04643497700097,
+      "smape": 27.215312075893895,
+      "r2": 0.5311111137319369,
+      "bias": 12.489726511776148
+    },
+    "XGBoost": {
+      "n": 2917,
+      "rmse": 56.87299214961521,
+      "mae": 26.808630394371644,
+      "mape": 27.43217179955756,
+      "smape": 23.35485787090294,
+      "r2": 0.6078518690730721,
+      "bias": 3.9907029550452324
+    },
+    "TCN": {
+      "n": 2917,
+      "rmse": 57.79801167088149,
+      "mae": 26.956414590555237,
+      "mape": 27.65962214199783,
+      "smape": 24.177510112962715,
+      "r2": 0.5949918235301346,
+      "bias": 1.165857499340496
+    },
+    "BPMLP": {
+      "n": 2917,
+      "rmse": 57.803789031049405,
+      "mae": 26.394035630484037,
+      "mape": 26.479322896104318,
+      "smape": 23.359135742269814,
+      "r2": 0.5949108520578206,
+      "bias": -0.2602310680284231
+    }
+  },
+  "metrics_test": {
+    "MovingAverage": {
+      "n": 2917,
+      "rmse": 72.45213909560182,
+      "mae": 30.074277225459944,
+      "mape": 23.704236213836477,
+      "smape": 20.87753151967597,
+      "r2": 0.36495368720403354,
+      "bias": -0.15312535710204533
+    },
+    "SeasonalNaive": {
+      "n": 2917,
+      "rmse": 109.21447952013017,
+      "mae": 52.17689406924923,
+      "mape": 48.859872187761965,
+      "smape": 37.05948630676354,
+      "r2": -0.44299031143352674,
+      "bias": -1.7003770997600274
+    },
+    "RandomWalk": {
+      "n": 2917,
+      "rmse": 66.55358367124774,
+      "mae": 26.42098045937607,
+      "mape": 21.331357949162864,
+      "smape": 19.59916125978782,
+      "r2": 0.46414675430176744,
+      "bias": -0.11312992800822763
+    },
+    "HoltWinters": {
+      "n": 2917,
+      "rmse": 68.89413858008899,
+      "mae": 36.09018181049124,
+      "mape": 34.89724856209997,
+      "smape": 33.154727560119696,
+      "r2": 0.4257942687939682,
+      "bias": 0.0007011044739749537
+    },
+    "ARIMA": {
+      "n": 2917,
+      "rmse": 60.441377923651345,
+      "mae": 26.478919033807156,
+      "mape": 23.933726358968023,
+      "smape": 21.797331585890046,
+      "r2": 0.5580514760896129,
+      "bias": 0.26145262187885315
+    },
+    "LinearRegression": {
+      "n": 2917,
+      "rmse": 60.9980152163447,
+      "mae": 30.97095550133035,
+      "mape": 31.669722939524608,
+      "smape": 26.923252208102777,
+      "r2": 0.5498737066561262,
+      "bias": 8.076681863202483
+    },
+    "RandomForest": {
+      "n": 2917,
+      "rmse": 81.56713803829638,
+      "mae": 51.31654453935477,
+      "mape": 54.51529310862564,
+      "smape": 37.08016413441834,
+      "r2": 0.19511576121569696,
+      "bias": 35.45031515805435
+    },
+    "XGBoost": {
+      "n": 2917,
+      "rmse": 60.13900652077725,
+      "mae": 31.136170384325638,
+      "mape": 30.621829576452747,
+      "smape": 25.114654889382642,
+      "r2": 0.5624623064313183,
+      "bias": 10.490854248266576
+    },
+    "TCN": {
+      "n": 2917,
+      "rmse": 58.564351047937045,
+      "mae": 28.308678186373413,
+      "mape": 27.106572416337,
+      "smape": 24.04414635545681,
+      "r2": 0.5850749597550609,
+      "bias": 3.141616150242414
+    },
+    "BPMLP": {
+      "n": 2917,
+      "rmse": 59.69058736164636,
+      "mae": 25.973121033506164,
+      "mape": 22.6326496547857,
+      "smape": 20.972677585413432,
+      "r2": 0.5689628731753819,
+      "bias": -2.1650155187992497
+    }
+  },
+  "best_model_by_rmse": "TCN",
+  "dm_tests": [
+    {
+      "comparison": "TCN vs MovingAverage",
+      "dm_stat": -4.971122966730062,
+      "p_value": 6.656621140965768e-07,
+      "mean_squared_error_diff": -1819.5292458624301,
+      "better_model": "TCN"
+    },
+    {
+      "comparison": "TCN vs SeasonalNaive",
+      "dm_stat": -5.938423519215367,
+      "p_value": 2.8777584759609454e-09,
+      "mean_squared_error_diff": -8498.019323186925,
+      "better_model": "TCN"
+    },
+    {
+      "comparison": "TCN vs RandomWalk",
+      "dm_stat": -4.451323903769994,
+      "p_value": 8.53425014768483e-06,
+      "mean_squared_error_diff": -999.5962858197685,
+      "better_model": "TCN"
+    },
+    {
+      "comparison": "TCN vs HoltWinters",
+      "dm_stat": -5.411243728913388,
+      "p_value": 6.25885163696438e-08,
+      "mean_squared_error_diff": -1316.6191170265024,
+      "better_model": "TCN"
+    },
+    {
+      "comparison": "TCN vs ARIMA",
+      "dm_stat": -2.7154973817902817,
+      "p_value": 0.006617629967323735,
+      "mean_squared_error_diff": -223.37695164364317,
+      "better_model": "TCN"
+    },
+    {
+      "comparison": "TCN vs LinearRegression",
+      "dm_stat": -4.155325704492882,
+      "p_value": 3.248244851561388e-05,
+      "mean_squared_error_diff": -290.9746466674146,
+      "better_model": "TCN"
+    },
+    {
+      "comparison": "TCN vs RandomForest",
+      "dm_stat": -6.55181828285257,
+      "p_value": 5.6840754325548914e-11,
+      "mean_squared_error_diff": -3223.4147940924904,
+      "better_model": "TCN"
+    },
+    {
+      "comparison": "TCN vs XGBoost",
+      "dm_stat": -1.5111880839871035,
+      "p_value": 0.13074053749953607,
+      "mean_squared_error_diff": -186.91689164008446,
+      "better_model": "TCN"
+    },
+    {
+      "comparison": "TCN vs BPMLP",
+      "dm_stat": -2.245015286786302,
+      "p_value": 0.024767151220107086,
+      "mean_squared_error_diff": -133.1830059123317,
+      "better_model": "TCN"
+    }
+  ],
+  "residual_diagnostics": {
+    "TCN": {
+      "mean": -3.141616150242414,
+      "std": 58.48002617672585,
+      "skew": 3.6850242182545445,
+      "kurtosis": 23.576799918912133,
+      "max_abs": 504.8515420440915,
+      "acf1": 0.006069947601632142,
+      "ljung_box_stat": 104.32654528975175,
+      "ljung_box_p": 5.442985991245771e-12
+    },
+    "BPMLP": {
+      "mean": 2.1650155187992497,
+      "std": 59.65131119582951,
+      "skew": 3.7163185628115465,
+      "kurtosis": 23.98921731915313,
+      "max_abs": 508.74611525659975,
+      "acf1": -0.001284399085228795,
+      "ljung_box_stat": 158.77655482529784,
+      "ljung_box_p": 7.621859136391353e-22
+    },
+    "XGBoost": {
+      "mean": -10.490854248266576,
+      "std": 59.216907065868575,
+      "skew": 2.97077402480991,
+      "kurtosis": 20.825077880474208,
+      "max_abs": 504.2498779296875,
+      "acf1": 0.16515333280701205,
+      "ljung_box_stat": 170.14382063842908,
+      "ljung_box_p": 5.489333097447549e-24
+    },
+    "HoltWinters": {
+      "mean": -0.0007011044739749537,
+      "std": 68.89413857652158,
+      "skew": 2.010742191903868,
+      "kurtosis": 14.84330562958662,
+      "max_abs": 567.3974159512306,
+      "acf1": 0.22770267612345102,
+      "ljung_box_stat": 440.2433657932311,
+      "ljung_box_p": 3.9143417332621797e-78
+    },
+    "ARIMA": {
+      "mean": -0.26145262187885315,
+      "std": 60.440812435275554,
+      "skew": 3.5639883511909494,
+      "kurtosis": 24.086956130860784,
+      "max_abs": 522.2165667543984,
+      "acf1": -0.057189905129334244,
+      "ljung_box_stat": 98.387862306796,
+      "ljung_box_p": 5.6502824741228805e-11
+    },
+    "MovingAverage": {
+      "mean": 0.15312535710204533,
+      "std": 72.45197728256592,
+      "skew": 2.1928362521645948,
+      "kurtosis": 17.725534156712268,
+      "max_abs": 610.0,
+      "acf1": 0.35747495772649784,
+      "ljung_box_stat": 1005.5308447336863,
+      "ljung_box_p": 5.959403794377355e-197
+    }
+  },
+  "ablation": [
+    {
+      "variant": "完整模型",
+      "n_features": 76,
+      "lookback": 72,
+      "dilations": "1x2x4x8x16x32",
+      "rmse": 60.14880507631574,
+      "mae": 28.564770948097863,
+      "r2": 0.562319717223339,
+      "best_epoch": 6
+    },
+    {
+      "variant": "去掉滞后/滚动特征",
+      "n_features": 38,
+      "lookback": 72,
+      "dilations": "1x2x4x8x16x32",
+      "rmse": 95.02546896586615,
+      "mae": 61.09056014452901,
+      "r2": -0.09240333547934076,
+      "best_epoch": 3
+    },
+    {
+      "variant": "去掉外生传感器特征",
+      "n_features": 51,
+      "lookback": 72,
+      "dilations": "1x2x4x8x16x32",
+      "rmse": 59.05177420883139,
+      "mae": 29.408198178309647,
+      "r2": 0.5781394880547677,
+      "best_epoch": 5
+    },
+    {
+      "variant": "去掉日历特征",
+      "n_features": 63,
+      "lookback": 72,
+      "dilations": "1x2x4x8x16x32",
+      "rmse": 63.921449649754784,
+      "mae": 40.13764488189911,
+      "r2": 0.5056936317973005,
+      "best_epoch": 9
+    },
+    {
+      "variant": "浅层TCN（3个残差块）",
+      "n_features": 76,
+      "lookback": 72,
+      "dilations": "1x2x4",
+      "rmse": 59.47828693665332,
+      "mae": 27.016179017030122,
+      "r2": 0.5720235443600314,
+      "best_epoch": 6
+    }
+  ]
+}

@@ -1,0 +1,82 @@
+# GitHub 上传说明
+
+本目录已经按 GitHub 仓库的结构整理好（README、LICENSE、.gitignore、源码、数据、结果、文档）。
+
+> 说明：当前运行环境没有安装 Git，因此本目录尚未生成 `.git`。在你自己的电脑上安装 Git 后，按下面的命令即可完成本地提交和远程推送。
+
+## 1. 安装 Git
+
+- Windows：下载 [Git for Windows](https://git-scm.com/download/win)，安装后在 PowerShell 中执行 `git --version` 验证。
+- 或者在 PyCharm 中启用 Git：`File → Settings → Version Control → Git`，指定 `git.exe` 路径。
+
+## 2. 本地初始化与提交
+
+在项目根目录（包含 `run.py` 的目录）打开 PowerShell：
+
+```bash
+git init
+git add .
+git commit -m "基于TCN的短期用电需求预测与多方法比较"
+git branch -M main
+```
+
+提交前可用下面的命令检查文件：
+
+```bash
+git status
+```
+
+`.gitignore` 已排除 `.venv-libs/`、`.tmp/`、`.wheels/`、`__pycache__/`、`outputs/logs/*.log` 等本机文件；数据、结果、图表和四件套文档会正常提交。
+
+## 3. 在 GitHub 新建仓库
+
+1. 登录 GitHub，点击右上角 `+ → New repository`；
+2. 仓库名建议：`demand-forecast-tcn`；
+3. 不要勾选 “Add a README file”（本地已有 README）；
+4. 创建后复制仓库地址，例如：
+   `https://github.com/<你的用户名>/demand-forecast-tcn.git`
+
+## 4. 关联远程仓库并推送
+
+```bash
+git remote add origin https://github.com/<你的用户名>/demand-forecast-tcn.git
+git push -u origin main
+```
+
+如果使用 SSH：
+
+```bash
+git remote add origin git@github.com:<你的用户名>/demand-forecast-tcn.git
+git push -u origin main
+```
+
+## 5. 常见问题
+
+### 5.1 数据文件较大
+
+`data/raw/energydata_complete.csv` 约 11 MB，`data/processed/model_data.csv.gz` 约十几 MB，均在 GitHub 单文件 100 MB 限制以内。如果希望减小仓库体积，可以只保留 `scripts/download_data.py`，把 `data/` 加入 `.gitignore`，让使用者自行下载。
+
+### 5.2 推送被拒绝
+
+如果远程仓库在创建时勾选了 README，先执行：
+
+```bash
+git pull --rebase origin main
+git push -u origin main
+```
+
+### 5.3 认证失败
+
+GitHub 不再支持账号密码推送，请使用 Personal Access Token（PAT）或 SSH Key。PyCharm 的 Git 配置中也可以保存令牌。
+
+### 5.4 只想交压缩包
+
+如果课程只要求提交压缩包，直接把整个 `demand-forecast-tcn/` 目录打包即可；`docs/` 中已包含程序、PPT、Word 报告和 AI 交互记录。
+
+## 6. 建议的仓库简介
+
+> 《生产运作管理》第6章需求预测课程大作业（TCN版）：PyTorch实现因果膨胀卷积+残差块的深度时序卷积网络，与移动平均、Holt-Winters、ARIMA、多元线性回归、随机森林进行5+1对比，并保留原BP-MLP作为浅层对照；数据为UCI Appliances（19,735×29）；含PyCharm工程、20页PPT、1.65万字报告和AI交互记录。
+
+## 7. 建议的 Topics
+
+`demand-forecasting` `tcn` `temporal-convolutional-network` `pytorch` `time-series` `arima` `holt-winters` `random-forest` `xgboost` `operations-management` `pycharm` `uci`
