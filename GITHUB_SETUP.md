@@ -2,31 +2,31 @@
 
 本目录已经按 GitHub 仓库的结构整理好（README、LICENSE、.gitignore、源码、数据、结果、文档）。
 
-> 说明：当前运行环境没有安装 Git，因此本目录尚未生成 `.git`。在你自己的电脑上安装 Git 后，按下面的命令即可完成本地提交和远程推送。
+> 当前状态：Git 已安装；本目录已经完成 `git init`、分支重命名为 `main` 和首次本地提交（commit `172ba1b`，78 个文件）。**远程 GitHub 仓库尚未创建/关联**，因为还没有你的 GitHub 仓库地址；完成第 3、4 步即可推送。
 
 ## 1. 安装 Git
 
 - Windows：下载 [Git for Windows](https://git-scm.com/download/win)，安装后在 PowerShell 中执行 `git --version` 验证。
-- 或者在 PyCharm 中启用 Git：`File → Settings → Version Control → Git`，指定 `git.exe` 路径。
+- 或者在 PyCharm 中启用 Git：`File → Settings → Version Control → Git`，指定 `git.exe` 路径。当前机器可执行文件为 `C:\Program Files\Git\cmd\git.exe`。
 
-## 2. 本地初始化与提交
+## 2. 本地仓库状态（已完成）
 
-在项目根目录（包含 `run.py` 的目录）打开 PowerShell：
-
-```bash
-git init
-git add .
-git commit -m "基于TCN的短期用电需求预测与多方法比较"
-git branch -M main
-```
-
-提交前可用下面的命令检查文件：
+本目录已在 `main` 分支完成首次提交，无需再执行 `git init`。可检查：
 
 ```bash
 git status
+git log --oneline -3
+git remote -v
 ```
 
-`.gitignore` 已排除 `.venv-libs/`、`.tmp/`、`.wheels/`、`__pycache__/`、`outputs/logs/*.log` 等本机文件；数据、结果、图表和四件套文档会正常提交。
+若后续修改了文件，再提交：
+
+```bash
+git add .
+git commit -m "更新说明"
+```
+
+`.gitignore` 已排除 `.venv-libs/`（本机依赖联接）、`.tmp/`、`.wheels/`、`__pycache__/`、`outputs/logs/*.log` 等本机文件；数据、结果、图表和四件套文档会正常提交。
 
 ## 3. 在 GitHub 新建仓库
 
