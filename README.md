@@ -2,6 +2,8 @@
 
 《生产运作管理》（第7版）第6章“需求预测”课程大作业（TCN版）。以 UCI Appliances Energy Prediction 数据集（19,735 条、29 列、10 分钟粒度）为对象，使用 PyTorch 实现深度时序卷积网络（TCN），并与移动平均、Holt-Winters、ARIMA、多元线性回归、随机森林进行“5+1”对比；另加 XGBoost、原 BP-MLP、季节朴素法、随机游走作为参照。
 
+Word 报告已按用户提供的课程作业模板重排为**双栏中文论文版式**：标题二号黑体，正文五号宋体，原生 Word 公式（OMML），三线表，灰度插图，40 篇参考文献（中文文献附英文对照）。模板没有封面和作者信息栏，因此报告直接从标题、摘要和关键词开始；PPT 与 AI 交互记录不套用论文双栏版式。
+
 ## 主算法
 
 - 输入：回看 72 步 × 76 维特征的滑动窗口；
@@ -63,6 +65,7 @@ demand-forecast-tcn/
 │   └── tune_ann.py                # 原BP-MLP网格（保留）
 ├── outputs/
 │   ├── figures/
+│   ├── figures_journal/          # 模板版报告的灰度插图（300 dpi）
 │   ├── results/                   # 指标、预测、TCN权重、summary.json
 │   └── logs/
 └── docs/
@@ -70,7 +73,11 @@ demand-forecast-tcn/
     ├── 生产运作管理大作业报告.docx
     ├── 生产运作管理大作业答辩.pptx
     ├── AI交互过程记录.docx
-    └── build_report.py / build_pptx.py / build_ai_log.py
+    ├── build_report.py           # 原课程报告版式
+    ├── build_report_journal.py   # 当前提交的模板版报告
+    ├── build_journal_figures.py  # 模板版灰度插图
+    ├── build_pptx.py
+    └── build_ai_log.py
 ```
 
 ## 快速开始（PyCharm）
@@ -110,10 +117,30 @@ python scripts/tune_tcn.py
 | 交付物 | 位置 |
 |---|---|
 | 程序（PyCharm模块化工程，约3,150行） | `src/`、`run.py`、`scripts/` |
-| TCN版Word报告（约1.65万字、40篇参考文献） | `docs/生产运作管理大作业报告.docx` |
+| TCN版Word报告（模板版：约1.58万字、16个三线表、11幅图、22个编号公式、40篇参考文献） | `docs/生产运作管理大作业报告.docx` |
 | TCN版答辩PPT（20页） | `docs/生产运作管理大作业答辩.pptx` |
-| TCN版AI交互过程记录 | `docs/AI交互过程记录.docx` |
+| TCN版AI交互过程记录（含模板版改版记录） | `docs/AI交互过程记录.docx` |
 | 全部结果与图表 | `outputs/` |
+
+## 报告模板版
+
+当前 `docs/生产运作管理大作业报告.docx` 按模板重排为 19 页双栏论文：`0 前言`、`1 理论基础`、`2 数据与探索性分析`、`3 特征工程与实验设计`、`4 实验结果与分析`、`5 预测结果在运作管理中的应用`、`6 结论与展望`，附录在前、参考文献在文末。排版要点：
+
+- A4 双栏，页边距上/下 2.15 cm、左/右 1.95 cm，栏间距 422 twips；
+- 标题二号黑体，摘要/关键词/中图分类号小五，一级标题四号宋体，二级标题五号黑体，正文五号宋体（15.75 pt 行距）；
+- 公式全部为 Word 原生 OMML（LaTeX → MathML → OMML），共 22 个编号公式、109 个 OMML 对象；
+- 16 个数据表为三线表，表题小五黑体、表内六号宋体；宽表通栏；
+- 11 幅插图为 300 dpi 灰度图，用线型/标记区分曲线，图注小五宋体并紧贴图片；
+- 40 篇参考文献，中文文献附英文翻译，采用悬挂缩进。
+
+重新生成模板版报告（需要 `python-docx`、`matplotlib`、`latex2mathml`；Windows 上还需安装 Microsoft Office 以使用 `MML2OMML.XSL` 生成原生公式，缺少时脚本会回退为公式图片）：
+
+```bash
+python docs/build_journal_figures.py
+python docs/build_report_journal.py
+```
+
+原课程报告版生成器 `docs/build_report.py` 仍保留；PPT 仍使用 `outputs/figures/` 下的原始彩色图。
 
 ## 与BP版的关系
 

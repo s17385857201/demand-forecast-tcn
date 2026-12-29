@@ -99,6 +99,11 @@ def table(doc, headers, rows, widths=None, size=9):
     t = doc.add_table(rows=1, cols=len(headers))
     t.style = "Table Grid"
     t.alignment = WD_TABLE_ALIGNMENT.CENTER
+    header_pr = t.rows[0]._tr.get_or_add_trPr()
+    header_pr.append(OxmlElement("w:cantSplit"))
+    tbl_header = OxmlElement("w:tblHeader")
+    tbl_header.set(qn("w:val"), "true")
+    header_pr.append(tbl_header)
     for i, h in enumerate(headers):
         cell = t.rows[0].cells[i]
         cell.text = ""
@@ -108,7 +113,9 @@ def table(doc, headers, rows, widths=None, size=9):
         font(run, size=size, bold=True, east=HEAD, color=RGBColor(255, 255, 255))
         shade(cell, "1F4E79")
     for row in rows:
-        cells = t.add_row().cells
+        new_row = t.add_row()
+        new_row._tr.get_or_add_trPr().append(OxmlElement("w:cantSplit"))
+        cells = new_row.cells
         for i, value in enumerate(row):
             cells[i].text = ""
             p = cells[i].paragraphs[0]
@@ -177,8 +184,8 @@ def build():
         ("课程名称", "生产运作管理"),
         ("大作业题目", "基于TCN的短期用电需求预测与多方法比较"),
         ("使用工具", "DeepSeek Harness（deepseek-flash 模型）"),
-        ("记录日期", "2026年12月25日（TCN改版）"),
-        ("记录范围", "选题、BP版初稿、TCN改版、调参、调试、文档生成全过程"),
+             ("记录日期", "2026年12月29日（TCN版、模板版）"),
+             ("记录范围", "选题、BP版初稿、TCN改版、模板版重排、调参、调试、文档生成全过程"),
     ]
     t = doc.add_table(rows=len(info), cols=2)
     t.alignment = WD_TABLE_ALIGNMENT.CENTER
@@ -273,11 +280,12 @@ def build():
               ["P4", "如果为预测需求，数据须达到5000条以上，避开仿真", "选择UCI Appliances 19,735条；强调真实数据与一步预测协议", "数据方案"],
               ["P5", "用PyCharm组织程序，代码1000行左右", "模块化src/、run.py、requirements.txt、README；BP版与TCN版共用工程结构", "工程骨架"],
               ["P6", "满足5+1（主算法对比五个其他算法）", "TCN vs 移动平均、Holt-Winters、ARIMA、线性回归、随机森林；另加XGBoost、BP-MLP", "实验设计"],
-              ["P7", "做PPT、写10000字报告、参考文献≥20", "20页PPT、40篇参考文献、17个表格、32张图/公式", "文档"],
+              ["P7", "做PPT、写10000字报告、参考文献≥20", "20页PPT、40篇参考文献、16个数据表、11幅图、22个公式（模板版）", "文档"],
               ["P8", "要交AI交互的过程", "生成本记录，保留问题与修复过程", "本文件"],
               ["P9", "BP人工神经网络算法较为简单，推荐深度更高的算法", "对比LSTM/GRU/TCN/Transformer；建议堆叠LSTM，并给出TCN等备选", "深度算法建议"],
               ["P10", "改为TCN后还能完成原要求和找到数据吗", "数据不变：19,735×29；5+1不变；说明TCN架构与风险", "可行性确认"],
               ["P11", "确认，重新生成题目，按原要求完成", "新建demand-forecast-tcn；实现TCN、重跑全部模型、重写文档", "TCN版四件套"],
+              ["P12", "把大作业按照课程作业模板.doc的格式改一下", "解析双栏论文模板；改排为0—6章；原生公式、三线表、灰度图", "模板版报告"],
           ],
           widths=[1.2, 5.8, 6.6, 2.2], size=8.5)
 
@@ -340,7 +348,9 @@ def build():
     # 7
     heading(doc, "7 文档生成与人工核验")
     para(doc, "Word报告由docs/report.md与outputs/results自动生成：所有数字、表格、图注由脚本读取结果文件填充，"
-              "避免“报告数字与代码输出不一致”。PPT由docs/build_pptx.py生成20页，图表直接引用outputs/figures。")
+              "避免“报告数字与代码输出不一致”。当前提交版由docs/build_report_journal.py按课程论文模板重排，"
+              "使用docs/build_journal_figures.py生成的灰度插图；原课程报告版生成器docs/build_report.py保留。"
+              "PPT由docs/build_pptx.py生成20页，图表直接引用outputs/figures。")
     table(doc,
           ["核验项", "要求", "实际", "状态"],
           [
@@ -349,11 +359,27 @@ def build():
               ["主算法", "深度人工神经网络", "TCN：因果膨胀卷积+6个残差块，3种子集成", "通过"],
               ["5+1", "主算法+5个对照", "TCN + MA/ HW/ ARIMA/ MLR/ RF；另加XGBoost、BP-MLP", "通过"],
               ["代码", "约1000行、PyCharm组织", "模块化TCN工程：核心约2,300行，含脚本/可视化约3,150行", "通过"],
-              ["报告", "≥10000字、≥20篇参考文献", "约1.65万字、40篇参考文献", "通过"],
+              ["报告", "≥10000字、≥20篇参考文献", "模板版约1.58万字、40篇参考文献、16个三线表、11幅图、22个公式", "通过"],
               ["PPT", "答辩用", "20页，含数据/方法/结果/应用", "通过"],
               ["AI记录", "交互过程", "本文件", "通过"],
           ],
           widths=[2.6, 5.4, 6.6, 1.8], size=9)
+
+    heading(doc, "7.1 模板版改版记录", 2)
+    para(doc, "用户提供了《企业管理与先进制造生产模式》课程作业模板.doc。模板是一份双栏中文论文版式，"
+              "而不是带封面和作者信息栏的课程报告。AI用Word以只读方式打开模板并导出PDF，读取了页面尺寸、"
+              "页边距、分栏、标题层级、字号、图注、表题、公式位置和参考文献格式，再据此重排已经完成的TCN报告。")
+    bullet(doc, "版式：A4，正文双栏；标题为二号黑体，摘要、关键词、中图分类号为小五，0 前言及后续一级标题为四号宋体，"
+                "二级标题为五号黑体，正文为五号宋体；页眉为一条细线，无封面和目录，与模板一致。")
+    bullet(doc, "结构：原第1—7章改编为“0 前言、1 理论基础、2 数据与探索性分析、3 特征工程与实验设计、4 实验结果与分析、"
+                "5 预测结果在运作管理中的应用、6 结论与展望”；附录移到参考文献之前，参考文献放在文末。")
+    bullet(doc, "公式：19组显示公式按自然连接拆分为22个编号公式，另含正文内联公式；全部用LaTeX→MathML→OMML转换为Word原生公式，共109个OMML对象，不再使用公式图片。")
+    bullet(doc, "表格：16个数据表全部改为三线表，表题为小五黑体，表内为六号宋体；宽表通栏排版。用不可跨页的边框容器包住“表题+整张表”，"
+                "避免Word把表题、表头或数据行拆到不同页。")
+    bullet(doc, "插图：重绘11幅适合双栏或黑白打印的灰度插图，交替使用线型、标记和网纹；图注统一为小五宋体并紧贴图片，"
+                "宽图通栏。原始彩色插图仍保留在outputs/figures供PPT使用。")
+    bullet(doc, "核验：用Word导出PDF并逐页检查19页版面；正文15,818个汉字，40篇参考文献，16个数据表，11幅图，22个编号公式；"
+                "章节和图表编号无重复或错位，图表题注不再与主体分离。")
 
     # 8
     heading(doc, "8 使用反思与学术规范")

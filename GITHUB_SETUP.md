@@ -78,7 +78,7 @@ GitHub 不再支持账号密码推送，请使用 Personal Access Token（PAT）
 
 ## 6. 建议的仓库简介
 
-> 《生产运作管理》第6章需求预测课程大作业（TCN版）：PyTorch实现因果膨胀卷积+残差块的深度时序卷积网络，与移动平均、Holt-Winters、ARIMA、多元线性回归、随机森林进行5+1对比，并保留原BP-MLP作为浅层对照；数据为UCI Appliances（19,735×29）；含PyCharm工程、20页PPT、1.65万字报告和AI交互记录。
+> 《生产运作管理》第6章需求预测课程大作业（TCN版）：PyTorch实现因果膨胀卷积+残差块的深度时序卷积网络，与移动平均、Holt-Winters、ARIMA、多元线性回归、随机森林进行5+1对比，并保留原BP-MLP作为浅层对照；数据为UCI Appliances（19,735×29）；含PyCharm工程、20页PPT、按课程论文模板排版的1.58万字双栏报告和AI交互记录。
 
 ## 7. 建议的 Topics
 
